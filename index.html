@@ -10322,7 +10322,7 @@ function filterMaintPlate(val) {
      • liters: liters above the vehicle's average fill by more than litersAbove
      • kml   : km/L over the last two fills off the vehicle's typical (median) value by more than kmlDev
    Vehicles with fewer than minFills fills are skipped by the liters / km-L rules. */
-const ZFI_FUEL_ALARM = { litersAbove: 0.5, kmlDev: 0.4, minFills: 4 };
+const ZFI_FUEL_ALARM = { litersAbove: 1.0, kmlDev: 1.0, minFills: 4 };
 const ZFI_KM_KEYS = ['عداد الكيلومتر','KM','Odometer','odometer','الكيلومتر','عداد'];
 window.ZFI_KM_FLAGS = [];
 
