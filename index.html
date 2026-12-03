@@ -6334,7 +6334,7 @@ function renderHistorical() {
   });
   // Always include current month
   const nowMk = getMonthKey(new Date());
-  if (!monthly[nowMk]) monthly[nowMk] = {date: new Date(), sales:0, vendor:0, self:0, rental:0, trips:0, fuel:0, maint:0};
+  if (!monthly[nowMk]) monthly[nowMk] = {date: new Date(), sales:0, vendor:0, self:0, rental:0, trips:0, fuel:0, maint:0, fuelLiters:0, _kmByPlate:{}, _kmByPlateLocal:{}, _kmByPlateTransfer:{}, fuelLocal:0, fuelTransfer:0, fuelLitersLocal:0, fuelLitersTransfer:0, maintLocal:0, maintTransfer:0};
 
   // Fuel
   STATE.fuel.forEach(r => {
@@ -6389,7 +6389,7 @@ function renderHistorical() {
 
   const allMonths = Object.entries(monthly).sort((a,b) => a[0].localeCompare(b[0]));
   // Compute kmDriven per month = sum of (max - min) per plate
-  const sumKmByPlate = obj => Object.values(obj).reduce((sum, readings) => {
+  const sumKmByPlate = obj => Object.values(obj || {}).reduce((sum, readings) => {
     if (readings.length >= 2) return sum + Math.max(...readings) - Math.min(...readings);
     return sum;
   }, 0);
